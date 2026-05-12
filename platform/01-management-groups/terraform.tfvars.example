@@ -1,0 +1,3 @@
+# Kopiera denna fil till "terraform.tfvars" och fyll i dina värden.
+
+subscription_id = "00000000-0000-0000-0000-000000000000"
