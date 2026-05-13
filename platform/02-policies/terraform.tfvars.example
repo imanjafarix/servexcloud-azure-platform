@@ -1,0 +1,8 @@
+# Copy this file to "terraform.tfvars" and fill in the values.
+
+subscription_id            = "00000000-0000-0000-0000-000000000000"
+state_resource_group_name  = "rg-servexcloud-tfstate-prod"
+state_storage_account_name = "servexcloudtfstateXXXX"
+
+# Start with Audit, then switch to Deny once compliance has been verified.
+policy_effect = "Audit"
