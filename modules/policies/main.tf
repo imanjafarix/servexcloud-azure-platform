@@ -76,12 +76,18 @@ resource "azurerm_management_group_policy_assignment" "require_tags" {
   policy_definition_id = local.require_tag_policy_id
   management_group_id  = var.management_group_id
 
-  parameters = jsonencode({
+##############################################################################
+# 3. Require mandatory tags
+#
+# NOTE: The built-in policy definition for 'require-tag' has a hardcoded
+# Audit effect and therefore does NOT accept an 'effect' parameter.
+# We only pass 'tagName'. To enforce a Deny effect for tag requirements,
+# a separate custom definition or another built-in policy is required
+# (for example, 'require-tag-and-value').
+##############################################################################
+parameters = jsonencode({
     tagName = {
       value = each.value
-    }
-    effect = {
-      value = var.policy_effect
     }
   })
 }

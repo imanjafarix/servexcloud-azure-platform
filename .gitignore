@@ -27,6 +27,7 @@ override.tf.json
 # Plan-output
 *.tfplan
 *.plan
+tfplan
 
 # Lock-filen ska CHECK:as IN — den säkerställer reproducerbarhet
 # Så vi ignorerar den INTE: .terraform.lock.hcl
