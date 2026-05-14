@@ -21,7 +21,7 @@ variable "subnet_id" {
 variable "vm_size" {
   description = "Azure VM size. B-series chosen as default for cost efficiency in non-production."
   type        = string
-  default     = "Standard_B1s"
+  default     = "Standard_D4alds_v6"
 }
 
 variable "admin_username" {
