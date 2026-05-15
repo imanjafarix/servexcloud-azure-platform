@@ -1,0 +1,9 @@
+# Copy this file to terraform.tfvars and fill in values.
+
+subscription_id            = "00000000-0000-0000-0000-000000000000"
+state_resource_group_name  = "rg-servexcloud-tfstate-prod"
+state_storage_account_name = "servexcloudtfstateXXXX"
+
+billing_account_name = "your-billing-account-id"
+billing_profile_name = "your-billing-profile-id"
+invoice_section_name = "your-invoice-section-id"
