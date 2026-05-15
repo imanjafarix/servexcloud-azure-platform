@@ -6,6 +6,24 @@
 ##############################################################################
 
 # Read management group IDs from step 01's state
+
+##############################################################################
+# Platform Step 03 — Subscription Vending
+#
+# NOTE: This deployment was not successfully applied due to a documented
+# limitation of Microsoft Customer Agreement (Individual). The MCA Individual
+# tier does not support programmatic subscription creation via the
+# Microsoft.Subscription/aliases API, even when all required roles
+# ("Azure subscription creator" on the invoice section) are correctly
+# assigned to the service principal.
+#
+# The configuration below is preserved as a reference implementation. To
+# enable, an MCA Enterprise (MCA-E) or Enterprise Agreement (EA) billing
+# account is required.
+#
+# Reference: https://learn.microsoft.com/en-us/answers/questions/5827389/
+##############################################################################
+
 data "terraform_remote_state" "management_groups" {
   backend = "azurerm"
 

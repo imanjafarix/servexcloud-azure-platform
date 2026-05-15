@@ -26,7 +26,7 @@ module "lz_vending" {
 
   # Management group placement
   subscription_management_group_association_enabled = true
-  subscription_management_group_id                  = each.value.management_group_id
+  subscription_management_group_id                  = basename(each.value.management_group_id)
 
   # Tags
   subscription_tags = each.value.tags
