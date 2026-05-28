@@ -1,8 +1,9 @@
 # Management Groups Module
 
-Skapar en hierarkisk struktur av Azure Management Groups enligt Microsoft Cloud Adoption Framework.
+Creates a hierarchical structure of Azure Management Groups following
+Microsoft's Cloud Adoption Framework.
 
-## Användning
+## Usage
 
 ```hcl
 module "management_groups" {
@@ -28,13 +29,15 @@ module "management_groups" {
 }
 ```
 
-## Begränsningar
+## Limitations
 
-- Stödjer maximalt 2 nivåer under root (level_1 och level_2). För djupare hierarkier behöver modulen utökas.
-- Tenant Root Group måste finnas — modulen skapar den inte.
+* Supports a maximum of 2 levels below the root (level_1 and level_2).
+  Deeper hierarchies require the module to be extended.
+* The Tenant Root Group must already exist — the module does not create it.
 
-## Krav
+## Requirements
 
-- Terraform >= 1.6.0
-- azurerm provider ~> 4.0
-- Användaren som kör Terraform måste ha "Management Group Contributor" på Tenant Root.
+* Terraform >= 1.6.0
+* azurerm provider ~> 4.0
+* The user running Terraform must have "Management Group Contributor"
+  on the Tenant Root.
