@@ -1,9 +1,10 @@
 ##############################################################################
 # Platform Step 01 — Management Groups
 #
-# Driftsätter den hierarkiska MG-strukturen för servexcloud-plattformen.
-# Detta är första steget och måste köras före alla andra platform/-mappar
-# eftersom efterföljande resurser refererar till dessa MGs.
+# Deploys the hierarchical Management Group (MG) structure for the
+# servexcloud platform.
+# This is the first step and must be executed before all other platform/
+# folders, since subsequent resources reference these MGs.
 ##############################################################################
 
 module "management_groups" {
@@ -14,7 +15,7 @@ module "management_groups" {
   root_management_group_id_suffix = var.root_management_group_id_suffix
 
   child_management_groups = {
-    # Top-level (level_1) - barn direkt under root
+    # Top-level (level_1) - children directly under the root
     decommissioned = {
       display_name = "Decommissioned"
     }

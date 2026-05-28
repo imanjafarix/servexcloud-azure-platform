@@ -14,6 +14,7 @@ provider "azurerm" {
   subscription_id = var.subscription_id
 }
 
-# "data"-block hämtar information från Azure istället för att skapa något.
-# Här hämtar vi info om vem som kör Terraform (för att få tenant-ID automatiskt).
+# The "data" block retrieves information from Azure instead of creating resources.
+# Here we retrieve information about the identity running Terraform
+# (to automatically obtain the tenant ID).
 data "azurerm_client_config" "current" {}

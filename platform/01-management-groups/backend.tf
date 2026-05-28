@@ -1,6 +1,7 @@
 terraform {
   backend "azurerm" {
-    # Tomt med flit. Värdena skickas in vid 'terraform init' nedan.
-    # Detta är en best practice som heter "partial configuration".
+    # Intentionally left empty. Values are provided during
+    # the 'terraform init' command below.
+    # This follows the best practice known as "partial configuration".
   }
 }
