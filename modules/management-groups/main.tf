@@ -1,12 +1,13 @@
 ##############################################################################
 # Management Groups - servexcloud Landing Zone
 #
-# Skapar en hierarkisk struktur av Azure Management Groups enligt Microsoft
-# Cloud Adoption Framework (CAF). Roten skapas under Tenant Root Group, och
-# en uppsättning barn-MGs skapas under roten enligt input-konfigurationen.
+# Creates a hierarchical Azure Management Group structure according to the
+# Microsoft Cloud Adoption Framework (CAF). The root Management Group is
+# created under the Tenant Root Group, and a set of child Management Groups
+# are created beneath the root based on the input configuration.
 ##############################################################################
 
-# Roten i hierarkin (under Tenant Root)
+# Root of the hierarchy (under Tenant Root)
 resource "azurerm_management_group" "root" {
   name         = "mg-${var.root_management_group_id_suffix}"
   display_name = var.root_management_group_name
@@ -14,7 +15,7 @@ resource "azurerm_management_group" "root" {
   parent_management_group_id = "/providers/Microsoft.Management/managementGroups/${var.tenant_root_id}"
 }
 
-# Barn-MGs som hänger direkt under roten
+# Child Management Groups directly under the root
 resource "azurerm_management_group" "level_1" {
   for_each = {
     for key, mg in var.child_management_groups : key => mg
@@ -27,7 +28,7 @@ resource "azurerm_management_group" "level_1" {
   parent_management_group_id = azurerm_management_group.root.id
 }
 
-# Barn-MGs som hänger under en annan barn-MG (level 2)
+# Child Management Groups nested under another child Management Group (Level 2)
 resource "azurerm_management_group" "level_2" {
   for_each = {
     for key, mg in var.child_management_groups : key => mg

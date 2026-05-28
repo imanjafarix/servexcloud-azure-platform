@@ -1,18 +1,19 @@
 output "root_id" {
-  description = "Resurs-ID för rotnoden i hierarkin."
+  description = "Resource ID of the root node in the hierarchy."
   value       = azurerm_management_group.root.id
 }
 
 output "root_name" {
-  description = "Det interna namnet på roten."
+  description = "The internal name of the root Management Group."
   value       = azurerm_management_group.root.name
 }
 
 output "child_management_groups" {
   description = <<-EOT
-    Map över alla skapade barn-MGs (level 1 och 2) med deras IDs.
-    Andra moduler (t.ex. policies, subscription vending) kan referera till
-    dessa när de ska veta vilken MG en resurs ska kopplas till.
+    Map of all created child Management Groups (Level 1 and Level 2)
+    along with their IDs.
+    Other modules (such as policies or subscription vending) can reference
+    these to determine which Management Group a resource should be linked to.
   EOT
 
   value = merge(
